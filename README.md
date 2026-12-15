@@ -6,6 +6,13 @@ A fast-paced, modular arcade Action-RPG built completely in vanilla HTML5, CSS3,
 
 ---
 
+## 🗞 Recent Updates
+
+### `V2.4: Organisation (15/12/26)`
+Hey lads, haven't updated this game in around 3 weeks, but more is coming soon. So for now, I just sorted all the files into folders.
+
+--- 
+
 ## 🎮 Game Modes
 * **⚔️ Standard Hunt (5 Difficulties):** Race the clock across **Easy**, **Normal**, **Insane**, **Nightmare**, and **Hellfire**—each culminating in a multi-phase **Overlord Boss** fight.
 * **🗺️ 5-Region RPG World Campaign (25 Stages):** Battle through *Whispering Woods*, *Cursed Crypt*, *Magma Core*, *Astral Spire*, and *The Void Throne* to defeat 5 Region Bosses and unlock permanent Mastery Rings.
@@ -41,3 +48,7 @@ A fast-paced, modular arcade Action-RPG built completely in vanilla HTML5, CSS3,
 
 ## 🛠️ Tech Stack
 * **Zero External Dependencies:** Pure HTML5, CSS3, and modular ES6+ JavaScript (`25+` decoupled feature modules) hosted on GitHub Pages.
+
+---
+
+
