@@ -8,7 +8,7 @@ A fast-paced, modular arcade Action-RPG built completely in vanilla HTML5, CSS3,
 
 ## 🗞 Recent Updates
 
-### `V2.4: Organisation (15/12/26)`
+### `V2.4 - Organisation (15/12/26)`
 Hey lads, haven't updated this game in around 3 weeks, but more is coming soon. So for now, I just sorted all the files into folders.
 
 --- 
