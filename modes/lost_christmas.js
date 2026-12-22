@@ -661,7 +661,7 @@
         <polygon id="xmas-tree-star-svg" class="xmas-tree-star" points="110,6 115,19 129,19 118,27 122,40 110,32 98,40 102,27 91,19 105,19" fill="${starFill}" stroke="#fff" stroke-width="1.5"/>
         ${placedPins}
       </svg>
-    `;
+    `
   }
 
   function renderXmasHub() {
