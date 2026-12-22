@@ -8,6 +8,46 @@
   --panel-bg: rgba(14, 16, 26, 0.94);
 }
 
+/* The Lost Christmas — Festive & Hollowing Theme Overrides */
+body.xmas-theme {
+  --bg-dark: #07111a;
+  background-color: #07111a;
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(46, 213, 115, 0.12) 0%, transparent 65%),
+    radial-gradient(circle at 50% 85%, rgba(255, 71, 87, 0.12) 0%, transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+body.xmas-theme.xmas-hollowed {
+  --bg-dark: #060913;
+  background-color: #060913;
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(112, 161, 255, 0.14) 0%, transparent 68%),
+    radial-gradient(circle at 50% 85%, rgba(165, 94, 234, 0.14) 0%, transparent 72%),
+    linear-gradient(rgba(112, 161, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 161, 255, 0.03) 1px, transparent 1px);
+}
+
+body.xmas-theme #hud {
+  border-bottom: 2px solid #2ed573;
+  box-shadow: 0 4px 24px rgba(46, 213, 115, 0.18);
+}
+
+body.xmas-theme.xmas-hollowed #hud {
+  border-bottom: 2px solid #70a1ff;
+  box-shadow: 0 4px 24px rgba(112, 161, 255, 0.22);
+}
+
+#xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 120;
+}
+
 * {
   box-sizing: border-box;
   user-select: none;
@@ -444,9 +484,40 @@ body.frozen .monster svg {
   filter: brightness(1.1);
 }
 
+/* Lost Christmas Event Hub Styling */
+.xmas-tab-btn {
+  flex: 1;
+  padding: 7px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #dfe4ea;
+  font-weight: 800;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.xmas-tab-btn.active {
+  background: linear-gradient(135deg, #ff4757, #2ed573);
+  color: #07080c;
+  border-color: #fff;
+  box-shadow: 0 0 14px rgba(46, 213, 115, 0.4);
+}
+
+@keyframes xmasStarPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px #ffd32a); }
+  50% { transform: scale(1.12); filter: drop-shadow(0 0 14px #ffa502); }
+}
+
+.xmas-tree-star {
+  transform-origin: 110px 24px;
+  animation: xmasStarPulse 2s infinite ease-in-out;
+  cursor: pointer;
+}
+
 /* Hide default OS mouse everywhere when a Prestige Crosshair is active */
 body.has-custom-reticle,
 body.has-custom-reticle * {
   cursor: none !important;
 }
-
