@@ -622,9 +622,8 @@
 
         <div id="xmas-hub-body" style="flex:1; overflow-y:auto; margin-bottom:12px;"></div>
 
-        <button class="action-btn" id="close-xmas-hub-btn" style="background:linear-gradient(135deg, #ff4757, #ff6b81); color:#fff; padding:10px; font-size:1rem;">Return
+        <button class="action-btn" id="close-xmas-hub-btn" style="background:linear-gradient(135deg, #ff4757, #ff6b81); color:#fff; padding:10px; font-size:1rem;">
 
-`;
 document.body.appendChild(modal);
 modal.querySelectorAll('.xmas-tab-btn').forEach(btn => {
 btn.addEventListener('click', () => {
