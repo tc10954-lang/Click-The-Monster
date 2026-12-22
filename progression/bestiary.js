@@ -1,4 +1,4 @@
-// --- Monster Bestiary / Dex & Species Mastery Perks ---
+// --- Monster Bestiary / Dex & Species Mastery Perks (Includes The Lost Christmas) ---
 const bestiaryData = JSON.parse(localStorage.getItem('monster_bestiary')) || {
   grunt: 0,
   speedster: 0,
@@ -47,6 +47,136 @@ const SPECIES_CATALOG = [
     desc: 'Colossal swarm commander capable of cloaking and summoning.',
     goal: 10,
     perkText: '+2 Bonus Damage to Bosses'
+  },
+
+  // --- THE LOST CHRISTMAS SPECIES (12 Monsters + 4 Bosses) ---
+  {
+    id: 'xmas_gingerbread',
+    icon: '🍪',
+    name: 'Gingerbread Grunt',
+    desc: '[Lost Christmas] Crispy scout that splits into two Mini-Crumbs on defeat.',
+    goal: 60,
+    perkText: '+1 Bonus Snowflake chance from Gingerbread foes'
+  },
+  {
+    id: 'xmas_frostbite',
+    icon: '🥶',
+    name: 'Frostbite',
+    desc: '[Lost Christmas] Chilling spirit that threatens your combo streak.',
+    goal: 40,
+    perkText: 'Immune to Frostbite combo chill'
+  },
+  {
+    id: 'xmas_toy_soldier',
+    icon: '💂',
+    name: 'Toy Soldier',
+    desc: '[Lost Christmas] Wind-up sentinel with armored plating until its key unwinds.',
+    goal: 40,
+    perkText: '+1 Bonus Damage vs Toy Soldiers'
+  },
+  {
+    id: 'xmas_gift_mimic',
+    icon: '🎁',
+    name: 'Gift Mimic',
+    desc: '[Lost Christmas] Ambush predator disguised as a shiny holiday present.',
+    goal: 25,
+    perkText: '+2 Extra Snowflakes from Gift Mimics'
+  },
+  {
+    id: 'xmas_peppermint',
+    icon: '🍬',
+    name: 'Peppermint Stalker',
+    desc: '[Lost Christmas] Razor-fast candy assassin that steals combo on wall bounces.',
+    goal: 45,
+    perkText: 'Slows Peppermint Stalkers by 15%'
+  },
+  {
+    id: 'xmas_snowball_brute',
+    icon: '⛄',
+    name: 'Snowball Brute',
+    desc: '[Lost Christmas] Rolling mass of packed snow that grows larger every 3s.',
+    goal: 30,
+    perkText: 'Halves Snowball Brute growth rate'
+  },
+  {
+    id: 'xmas_reindeer',
+    icon: '🦌',
+    name: 'Reindeer Rogue',
+    desc: '[Lost Christmas] Agile antlered trickster capable of dodging careless clicks.',
+    goal: 30,
+    perkText: 'Cuts Reindeer dodge chance in half'
+  },
+  {
+    id: 'xmas_icicle',
+    icon: '🧊',
+    name: 'Icicle Crawler',
+    desc: '[Lost Christmas] Skittering frost spider that drops hazardous icicles.',
+    goal: 35,
+    perkText: '+1 Bonus Damage vs Icicle Crawlers'
+  },
+  {
+    id: 'xmas_carol_singer',
+    icon: '🎶',
+    name: 'Carol Singer',
+    desc: '[Lost Christmas] Eerie chorister whose hymn heals nearby monsters.',
+    goal: 25,
+    perkText: 'Reduces Carol Singer healing by 50%'
+  },
+  {
+    id: 'xmas_candy_golem',
+    icon: '🍭',
+    name: 'Candy Golem',
+    desc: '[Lost Christmas] Hardened sugar colossus with a fragile 3x damage core.',
+    goal: 25,
+    perkText: 'Cracks Candy Golem shell 1 hit faster'
+  },
+  {
+    id: 'xmas_drone',
+    icon: '🤖',
+    name: 'Workshop Drone',
+    desc: '[Lost Christmas] Rogue toy-factory automaton that explodes on destruction.',
+    goal: 30,
+    perkText: '+25% Drone explosion splash radius'
+  },
+  {
+    id: 'xmas_hollowling',
+    icon: '🌑',
+    name: 'Hollowling',
+    desc: '[Lost Christmas] Corrupted winter phantom that warps across the arena.',
+    goal: 20,
+    perkText: '+2 Bonus Damage vs Corrupted foes'
+  },
+  {
+    id: 'boss_giftkeeper',
+    icon: '🎀',
+    name: 'The Giftkeeper',
+    desc: '[Christmas Boss] Enormous animated present hurling ticking bomb parcels.',
+    goal: 5,
+    perkText: '+3 Bonus Damage vs Christmas Bosses'
+  },
+  {
+    id: 'boss_gingerbread_gen',
+    icon: '👑',
+    name: 'The Gingerbread General',
+    desc: '[Christmas Boss] Sugar-glass commander that snaps into a second enraged phase.',
+    goal: 5,
+    perkText: '+10% Snowflakes from Christmas Bosses'
+  },
+  {
+    id: 'boss_nutcracker',
+    icon: '⚔️',
+    name: 'The Nutcracker King',
+    desc: '[Christmas Boss] Clockwork monarch protected by spinning defensive gears.',
+    goal: 5,
+    perkText: '+3 Bonus Damage vs Christmas Bosses'
+  },
+  {
+    id: 'boss_hollow_saint',
+    icon: '🕯️',
+    name: 'The Hollow Saint',
+    desc: '[Christmas Boss] Final corrupted entity of Lost Winter with two terrifying forms.',
+    goal: 3,
+    perkText: '+5 All Damage during Winter Survival'
   }
 ];
 
@@ -60,7 +190,6 @@ function hasMastery(speciesId) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  // 1. Add "📖 Monster Dex" Button to Start Screen
   const startCard = document.querySelector('#start-screen .card');
   if (startCard) {
     const dexBtn = document.createElement('button');
@@ -80,7 +209,6 @@ window.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 2. Build Bestiary Modal
   const modal = document.createElement('div');
   modal.id = 'bestiary-modal';
   modal.className = 'screen-overlay hidden';
@@ -134,15 +262,12 @@ function renderBestiaryModal() {
 }
 
 // --- Gameplay Hooks for Tracking Kills & Applying Mastery Perks ---
-
-// 1. Track species kills & grant Grunt coin mastery bonus
 const _dexOrigDefeat = defeatMonster;
 defeatMonster = function(monster, clickX, clickY) {
-  const t = monster.type || 'grunt';
-  if (bestiaryData[t] !== undefined) {
-    bestiaryData[t]++;
-    saveBestiary();
-  }
+  const t = monster.xmasSpecies || monster.type || 'grunt';
+  if (bestiaryData[t] === undefined) bestiaryData[t] = 0;
+  bestiaryData[t]++;
+  saveBestiary();
 
   if (t === 'grunt' && hasMastery('grunt') && typeof shopState !== 'undefined') {
     shopState.coins += 1;
@@ -152,7 +277,6 @@ defeatMonster = function(monster, clickX, clickY) {
   _dexOrigDefeat(monster, clickX, clickY);
 };
 
-// 2. Apply Tank & Boss Mastery Bonus Damage
 const _dexOrigClick = handleMonsterClick;
 handleMonsterClick = function(monster, clickX, clickY) {
   if (monster.type === 'tank' && hasMastery('tank') && monster.hp > 1) {
@@ -164,7 +288,6 @@ handleMonsterClick = function(monster, clickX, clickY) {
   _dexOrigClick(monster, clickX, clickY);
 };
 
-// 3. Apply Speedster Slow Mastery Perk on Spawn
 const _dexOrigSpawn = spawnMonster;
 spawnMonster = function(config, forcedType = null) {
   _dexOrigSpawn(config, forcedType);
@@ -175,12 +298,11 @@ spawnMonster = function(config, forcedType = null) {
   }
 };
 
-// 4. Track Loot Goblin catches & apply +1.0s Goblin Mastery bonus
 const _dexOrigFloat = spawnFloatingText;
 spawnFloatingText = function(x, y, text, color) {
   _dexOrigFloat(x, y, text, color);
   if (typeof text === 'string' && (text.includes('-2.0s') || text.includes('-4.0s'))) {
-    bestiaryData.goblin++;
+    bestiaryData.goblin = (bestiaryData.goblin || 0) + 1;
     saveBestiary();
     if (hasMastery('goblin') && typeof startTime !== 'undefined') {
       startTime = Math.min(performance.now(), startTime + 1000);
